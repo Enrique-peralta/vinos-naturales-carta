@@ -97,10 +97,13 @@ module.exports = async (req, res) => {
       coste: idx("Coste"),
       precio: idx("Precio"),
       stock: idx("Stock"),
+      estado: idx("Estado"),
     };
 
     const wines = rows.slice(1)
       .filter((r) => r[col.nombre] && r[col.nombre].trim())
+      // Estado = "Archivado" oculta la fila de la carta pública (sin columna Estado no cambia nada)
+      .filter((r) => col.estado < 0 || (r[col.estado] || "").trim().toLowerCase() !== "archivado")
       .map((r, i) => ({
         id: i + 1,
         nombre: (r[col.nombre] || "").trim(),
